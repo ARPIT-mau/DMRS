@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For you · FairFlix</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/recs.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <div class="recs-head">
+      <div>
+        <p class="label">Personalised</p>
+        <h1>Recommended for you</h1>
+        <p class="lede" id="mode-note"></p>
+      </div>
+      <div class="controls">
+        <div class="control">
+          <span class="label" id="lambda-label">Fairness penalty λ</span>
+          <div class="segmented" id="lambda-seg" role="group" aria-labelledby="lambda-label"></div>
+        </div>
+        <div class="control">
+          <span class="label" id="k-label">List length</span>
+          <div class="segmented" id="k-seg" role="group" aria-labelledby="k-label"></div>
+        </div>
+      </div>
+    </div>
+    <p class="recs-sub muted" id="summary"></p>
+    <div id="list" aria-live="polite"></div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/recommendations.js"></script>
+</body>
+</html>

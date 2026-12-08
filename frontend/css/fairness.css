@@ -1,0 +1,42 @@
+.fairness-head { padding-top: 48px; padding-bottom: 40px; }
+.fairness-head h1 { margin: 10px 0 14px; }
+.two-col { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.col-note { margin-top: 12px; max-width: 42ch; }
+
+.imbalance { display: grid; gap: 22px; }
+.imb-row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; }
+.imb-row__name { font-size: 0.9rem; }
+.imb-row__name small { display: block; color: var(--faint); font: 400 0.74rem var(--mono); margin-top: 2px; }
+.imb-bars { display: grid; gap: 6px; }
+.imb-bar { display: grid; grid-template-columns: 1fr 64px; gap: 12px; align-items: center; font: 400 0.75rem var(--mono); color: var(--muted); }
+.imb-bar i { display: block; height: 8px; background: var(--surface-2); }
+.imb-bar b { display: block; height: 100%; }
+.imb-key { display: flex; gap: 20px; font-size: 0.78rem; color: var(--muted); }
+.imb-key span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; }
+.imb-key .k-titles::before { background: #55524b; }
+.imb-key .k-ratings::before { background: var(--accent); }
+
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); }
+.charts figure { margin: 0; }
+.charts figcaption { margin-bottom: 14px; }
+.chart { position: relative; height: 280px; }
+.chart--tall { height: 360px; }
+
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); }
+.cmp__col h3 { margin-bottom: 4px; }
+.cmp__stat { color: var(--muted); font-size: 0.84rem; margin-bottom: 18px; min-height: 2.6em; }
+.cmp__col--fair h3 { color: var(--accent); }
+.cmp__list { list-style: none; margin: 0; padding: 0; }
+.cmp__list li { display: grid; grid-template-columns: 24px 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.cmp__list li:last-child { border-bottom: 1px solid var(--line); }
+.cmp__no { font: 400 0.78rem var(--mono); color: var(--faint); }
+.cmp__title { font: 400 0.98rem/1.25 var(--serif); text-decoration: none; }
+.cmp__title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.cmp__sub { color: var(--faint); font-size: 0.74rem; margin-top: 2px; }
+.cmp__move { font: 400 0.74rem var(--mono); color: var(--accent); white-space: nowrap; }
+.cmp__move--dim { color: var(--faint); }
+.cmp__list li.is-dropped { opacity: .55; }
+
+@media (max-width: 860px) {
+  .two-col, .charts, .cmp { grid-template-columns: 1fr; }
+}

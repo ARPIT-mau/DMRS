@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairness analysis · FairFlix</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/fairness.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="wrap fairness-head">
+      <p class="label">Research results</p>
+      <h1>Fairness analysis</h1>
+      <p class="lede" id="protocol">Loading evaluation results…</p>
+    </div>
+
+    <div id="report" hidden>
+      <section class="section">
+        <div class="wrap two-col">
+          <div>
+            <h2>Attention is concentrated</h2>
+            <p class="muted col-note">Titles are ranked by how many training ratings they received. The most-rated fifth of the catalogue receives most of the attention, and a recommender trained on that data tends to repeat it.</p>
+          </div>
+          <div id="imbalance"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <h2>Model comparison</h2>
+            <p id="table-note"></p>
+          </div>
+          <div class="table-wrap" id="table"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <h2>What the penalty costs and buys</h2>
+            <p>Each point is the fairness-aware hybrid at one λ. λ = 0 is the unchanged hybrid ranking.</p>
+          </div>
+          <div class="charts">
+            <figure><figcaption class="label">Relevance: NDCG@<span class="k"></span></figcaption><div class="chart"><canvas id="chart-ndcg" role="img" aria-label="NDCG against lambda"></canvas></div></figure>
+            <figure><figcaption class="label">Concentration: Gini and long-tail share</figcaption><div class="chart"><canvas id="chart-fair" role="img" aria-label="Gini and long-tail exposure against lambda"></canvas></div></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section__head">
+            <h2>Who gets recommended</h2>
+            <p>Share of all recommendation slots going to each popularity group, by model.</p>
+          </div>
+          <div class="chart chart--tall"><canvas id="chart-exposure" role="img" aria-label="Exposure by popularity group per model"></canvas></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Your lists, side by side</h2>
+          <div class="segmented" id="lambda-seg" role="group" aria-label="Fairness penalty"></div>
+        </div>
+        <div id="compare-body"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/assets/chart.umd.min.js"></script>
+  <script type="module" src="/js/fairness.js"></script>
+</body>
+</html>

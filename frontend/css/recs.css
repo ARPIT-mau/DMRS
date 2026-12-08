@@ -1,0 +1,32 @@
+.recs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; padding: 48px 0 24px; flex-wrap: wrap; }
+.recs-head h1 { margin: 10px 0 12px; }
+.recs-head .lede { font-size: 0.98rem; }
+.controls { display: flex; gap: 28px; flex-wrap: wrap; }
+.control { display: grid; gap: 8px; }
+.recs-sub { font-size: 0.85rem; padding: 14px 0; border-top: 1px solid var(--line-strong); min-height: 3em; }
+
+.recs { list-style: none; margin: 0; padding: 0; }
+.rec { display: grid; grid-template-columns: 44px 84px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
+.rec:last-child { border-bottom: 1px solid var(--line); }
+.rec__rank { font: 400 1.6rem/1 var(--serif); color: var(--faint); padding-top: 2px; }
+.rec__title { font: 400 1.3rem/1.2 var(--serif); text-decoration: none; }
+.rec__title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.rec__meta { display: flex; gap: 14px; align-items: center; margin: 6px 0 10px; color: var(--muted); font-size: 0.82rem; flex-wrap: wrap; }
+.rec__reason { color: var(--muted); font-size: 0.88rem; }
+.rec__shift { font: 400 0.76rem var(--mono); color: var(--accent); margin-top: 10px; }
+.rec__shift--none { color: var(--faint); }
+.signals { display: grid; grid-template-columns: repeat(3, 70px); gap: 12px; margin-top: 12px; }
+.signal span { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.signal i { display: block; height: 3px; background: var(--surface-2); position: relative; }
+.signal i b { position: absolute; inset: 0 auto 0 0; background: var(--muted); }
+.rec__actions { display: grid; gap: 12px; justify-items: end; }
+
+.notice { border: 1px solid var(--line-strong); padding: 16px 20px; margin-bottom: 24px; max-width: 70ch; }
+.notice p { color: var(--muted); font-size: 0.9rem; }
+.notice a { color: var(--text); }
+
+@media (max-width: 720px) {
+  .rec { grid-template-columns: 30px 64px minmax(0, 1fr); gap: 14px; }
+  .rec__actions { grid-column: 3; justify-items: start; }
+  .rec__rank { font-size: 1.2rem; }
+}

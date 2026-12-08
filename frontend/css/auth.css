@@ -1,0 +1,14 @@
+.auth { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: calc(100vh - 63px); }
+.auth__aside { border-right: 1px solid var(--line); padding: clamp(32px, 5vw, 72px); display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; background: var(--surface); }
+.auth__aside .poster { width: min(220px, 55%); }
+.auth__pick h2 { font-size: 1.5rem; margin: 10px 0 6px; }
+.auth__pick p { color: var(--muted); font-size: 0.9rem; max-width: 34ch; }
+.auth__panel { padding: clamp(32px, 6vw, 96px); max-width: 560px; align-self: center; width: 100%; }
+.auth__panel h1 { margin: 12px 0 36px; }
+.auth__switch { margin-top: 28px; font-size: 0.9rem; }
+.auth__switch a { color: var(--text); }
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__aside { display: none; }
+}

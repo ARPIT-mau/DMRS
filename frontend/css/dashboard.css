@@ -1,0 +1,43 @@
+.dash-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 48px 0 32px; flex-wrap: wrap; }
+.dash-head h1 { margin-top: 10px; }
+.figures { display: flex; margin: 0; border-top: 1px solid var(--line-strong); }
+.figures > div { padding: 12px 28px 0 0; }
+.figures > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.figures dt { font: 500 0.68rem var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.figures dd { margin: 6px 0 0; font: 400 1.9rem/1 var(--serif); }
+
+.dash-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 80px); padding-bottom: 32px; }
+.dash-grid section { margin-bottom: 48px; }
+
+.ledger { list-style: none; margin: 0; padding: 0; }
+.ledger li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.ledger li:last-child { border-bottom: 1px solid var(--line); }
+.ledger__title { font: 400 1.05rem/1.25 var(--serif); text-decoration: none; }
+.ledger__title:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.ledger__meta { color: var(--faint); font-size: 0.78rem; margin-top: 2px; }
+
+.watch li { grid-template-columns: 40px minmax(0, 1fr); }
+.pref-note { font-size: 0.8rem; }
+
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 110px 1fr 90px; gap: 14px; align-items: center; font-size: 0.85rem; }
+.bar__track { height: 6px; background: var(--surface-2); }
+.bar__fill { height: 100%; background: var(--muted); }
+.bar__value { color: var(--faint); font: 400 0.75rem var(--mono); text-align: right; }
+.mix { margin-top: 30px; }
+.mix__track { display: flex; height: 8px; margin: 12px 0 10px; gap: 2px; }
+.mix__track span { display: block; height: 100%; }
+.mix__legend { display: flex; gap: 20px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+.mix__legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; }
+.dot-popular { background: #6f6a60; }
+.dot-medium { background: #a39a86; }
+.dot-long_tail { background: var(--accent); }
+
+@media (max-width: 900px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 90px 1fr 70px; }
+}
+@media (max-width: 560px) {
+  .ledger li { grid-template-columns: 40px 1fr; }
+  .ledger li .rate { grid-column: 2; }
+}

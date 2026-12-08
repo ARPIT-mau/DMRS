@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · FairFlix</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="auth">
+    <aside class="auth__aside" id="aside" aria-hidden="true"></aside>
+    <section class="auth__panel">
+      <p class="label">Welcome back</p>
+      <h1>Sign in</h1>
+      <form id="auth-form" data-mode="login" novalidate>
+        <label class="field"><span class="label">Username or email</span>
+          <input class="input" name="identifier" autocomplete="username" required autofocus></label>
+        <label class="field"><span class="label">Password</span>
+          <input class="input" type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn btn--primary" type="submit">Sign in</button>
+      </form>
+      <p class="auth__switch muted">New to FairFlix? <a href="/pages/register.html">Create an account</a></p>
+    </section>
+  </main>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

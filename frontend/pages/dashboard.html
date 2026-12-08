@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · FairFlix</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <div class="dash-head">
+      <div>
+        <p class="label">Your film ledger</p>
+        <h1 id="username"></h1>
+      </div>
+      <dl class="figures" id="figures"></dl>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-main">
+        <section>
+          <div class="section__head"><h2>Recently rated</h2><a class="muted" href="/pages/discover.html">Find more to rate</a></div>
+          <div id="rated"></div>
+        </section>
+        <section>
+          <div class="section__head"><h2>Your taste so far</h2></div>
+          <div id="taste"></div>
+        </section>
+      </div>
+
+      <aside class="dash-side">
+        <section>
+          <div class="section__head"><h2>Watchlist</h2></div>
+          <div id="watchlist"></div>
+        </section>
+        <section>
+          <div class="section__head"><h2>Preferences</h2></div>
+          <form id="prefs">
+            <p class="label">Favourite genres</p>
+            <div class="chips" id="genre-chips" style="margin:10px 0 6px"></div>
+            <p class="faint pref-note">Used for recommendations until you have rated your first film.</p>
+            <p class="label" style="margin-top:24px">Fairness penalty (λ)</p>
+            <div class="segmented" id="lambda-seg" style="margin:10px 0 6px"></div>
+            <p class="faint pref-note">Your default on the recommendations page. 0 is the conventional ranking.</p>
+            <button class="btn btn--small" type="submit" style="margin-top:20px">Save preferences</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film · FairFlix</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/movie.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="wrap">
+    <div id="detail"></div>
+    <section class="section similar" id="similar-section" hidden>
+      <div class="section__head">
+        <h2>Similar films</h2>
+        <div class="segmented" id="method-seg" role="group" aria-label="Similarity method">
+          <button type="button" data-method="content" aria-pressed="true">By content</button>
+          <button type="button" data-method="audience" aria-pressed="false">By audience</button>
+        </div>
+      </div>
+      <p class="muted" id="method-note"></p>
+      <div class="strip" id="strip"></div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/movie.js"></script>
+</body>
+</html>

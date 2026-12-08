@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FairFlix: films worth finding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="label">Fairness-aware film discovery</p>
+        <h1>Films worth finding, not only the ones everyone has already seen.</h1>
+        <p class="lede">Most recommenders keep pointing at the same few hundred blockbusters. FairFlix blends content, taste-neighbour and item signals, then measurably rebalances the list towards good films with small audiences.</p>
+        <div class="hero__actions" id="hero-actions">
+          <a class="btn btn--primary" href="/pages/register.html">Create an account</a>
+          <a class="btn" href="/pages/discover.html">Browse the catalogue</a>
+        </div>
+      </div>
+      <aside class="reading" aria-labelledby="reading-title">
+        <p class="label" id="reading-title">From the long tail</p>
+        <ol class="reading__list" id="reading-list"></ol>
+        <p class="reading__note">Well-rated films that sit in the least-watched half of the catalogue.</p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="wrap method">
+        <article>
+          <span class="method__no mono">01</span>
+          <h3>Three signals</h3>
+          <p>TF-IDF similarity over genres and era, user-based and item-based nearest neighbours on the rating matrix. Each is scored for every film you have not seen.</p>
+        </article>
+        <article>
+          <span class="method__no mono">02</span>
+          <h3>One score</h3>
+          <p>Signals are normalised and blended with configurable weights. New members and films with no ratings fall back to what is actually known about them.</p>
+        </article>
+        <article>
+          <span class="method__no mono">03</span>
+          <h3>A fairness dial</h3>
+          <p>The final ranking subtracts a share of each film's popularity. At zero, nothing changes. Raise it and you decide how far to look beyond the obvious.</p>
+          <code class="formula mono">fair = hybrid − λ × popularity</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Measured on held-out ratings</h2>
+          <a href="/pages/fairness.html" class="muted">Full analysis</a>
+        </div>
+        <div id="evidence"></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>
