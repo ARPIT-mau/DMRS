@@ -1,0 +1,116 @@
+{
+    "meta": {
+        "dataset": "MovieLens 100K",
+        "k": 10,
+        "like_threshold": 4.0,
+        "test_ratio": 0.2,
+        "seed": 42,
+        "users_evaluated": 931,
+        "n_train_ratings": 80000,
+        "n_test_ratings": 20000,
+        "n_items": 1682,
+        "weights": {
+            "content": 0.2,
+            "user": 0.3,
+            "item": 0.5
+        },
+        "rerank_pool": 100,
+        "group_sizes": {
+            "popular": 336,
+            "medium": 505,
+            "long_tail": 841
+        },
+        "group_interaction_share": {
+            "popular": 0.645975,
+            "medium": 0.281875,
+            "long_tail": 0.07215
+        },
+        "note_rating_metrics": "Re-ranking does not change rating predictions, so RMSE/MAE are reported for rating-predicting models only."
+    },
+    "models": [
+        {
+            "key": "fair_hybrid_0.1",
+            "label": "Fairness-aware hybrid",
+            "lambda": 0.1,
+            "precision@10": 0.056820622986036524,
+            "recall@10": 0.06529255907639642,
+            "f1@10": 0.05227253247538383,
+            "ndcg@10": 0.07907940646589912,
+            "intra_list_diversity": 0.3867944019309432,
+            "catalogue_coverage": 0.12604042806183116,
+            "long_tail_exposure": 0.8079484425349087,
+            "gini": 0.9799057691791906,
+            "avg_popularity": 48.27669172932331,
+            "group_exposure": {
+                "popular": 0.18764769065520945,
+                "medium": 0.0044038668098818476,
+                "long_tail": 0.8079484425349087
+            },
+            "rmse": null,
+            "mae": null
+        },
+        {
+            "key": "fair_hybrid_0.2",
+            "label": "Fairness-aware hybrid",
+            "lambda": 0.2,
+            "precision@10": 0.03458646616541354,
+            "recall@10": 0.041262632076920776,
+            "f1@10": 0.03309438395567529,
+            "ndcg@10": 0.04694326724941458,
+            "intra_list_diversity": 0.3582094020413277,
+            "catalogue_coverage": 0.11890606420927467,
+            "long_tail_exposure": 0.8828141783029001,
+            "gini": 0.983096819677868,
+            "avg_popularity": 29.594736842105263,
+            "group_exposure": {
+                "popular": 0.11353383458646617,
+                "medium": 0.003651987110633727,
+                "long_tail": 0.8828141783029001
+            },
+            "rmse": null,
+            "mae": null
+        },
+        {
+            "key": "fair_hybrid_0.3",
+            "label": "Fairness-aware hybrid",
+            "lambda": 0.3,
+            "precision@10": 0.020945220193340493,
+            "recall@10": 0.026276897358900018,
+            "f1@10": 0.02087104843900813,
+            "ndcg@10": 0.027041648283188845,
+            "intra_list_diversity": 0.3413311185437294,
+            "catalogue_coverage": 0.10463733650416171,
+            "long_tail_exposure": 0.9334049409237379,
+            "gini": 0.9856073852032834,
+            "avg_popularity": 16.861009667024703,
+            "group_exposure": {
+                "popular": 0.06390977443609022,
+                "medium": 0.0026852846401718583,
+                "long_tail": 0.9334049409237379
+            },
+            "rmse": null,
+            "mae": null
+        },
+        {
+            "key": "fair_hybrid_0.5",
+            "label": "Fairness-aware hybrid",
+            "lambda": 0.5,
+            "precision@10": 0.0063372717508055855,
+            "recall@10": 0.01048165860454373,
+            "f1@10": 0.007211746867424826,
+            "ndcg@10": 0.007474109994536563,
+            "intra_list_diversity": 0.3255110358705326,
+            "catalogue_coverage": 0.08085612366230678,
+            "long_tail_exposure": 0.9810955961331901,
+            "gini": 0.9880962385580052,
+            "avg_popularity": 4.496992481203008,
+            "group_exposure": {
+                "popular": 0.017722878625134265,
+                "medium": 0.0011815252416756176,
+                "long_tail": 0.9810955961331901
+            },
+            "rmse": null,
+            "mae": null
+        }
+    ]
+}

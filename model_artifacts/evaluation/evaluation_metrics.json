@@ -1,0 +1,137 @@
+{
+    "meta": {
+        "dataset": "MovieLens 100K",
+        "k": 10,
+        "like_threshold": 4.0,
+        "test_ratio": 0.2,
+        "seed": 42,
+        "users_evaluated": 931,
+        "n_train_ratings": 80000,
+        "n_test_ratings": 20000,
+        "n_items": 1682,
+        "weights": {
+            "content": 0.2,
+            "user": 0.3,
+            "item": 0.5
+        },
+        "rerank_pool": 100,
+        "group_sizes": {
+            "popular": 336,
+            "medium": 505,
+            "long_tail": 841
+        },
+        "group_interaction_share": {
+            "popular": 0.645975,
+            "medium": 0.281875,
+            "long_tail": 0.07215
+        },
+        "note_rating_metrics": "Re-ranking does not change rating predictions, so RMSE/MAE are reported for rating-predicting models only."
+    },
+    "models": [
+        {
+            "key": "popularity",
+            "label": "Popularity baseline",
+            "lambda": null,
+            "precision@10": 0.13748657357679914,
+            "recall@10": 0.1329820177865678,
+            "f1@10": 0.11129524665422169,
+            "ndcg@10": 0.17660612452100802,
+            "intra_list_diversity": 0.8056067263529457,
+            "catalogue_coverage": 0.028537455410225922,
+            "long_tail_exposure": 0.0,
+            "gini": 0.9891084088682722,
+            "avg_popularity": 351.180880773362,
+            "group_exposure": {
+                "popular": 1.0,
+                "medium": 0.0,
+                "long_tail": 0.0
+            },
+            "rmse": 1.0180854565984916,
+            "mae": 0.8148978922640188
+        },
+        {
+            "key": "content",
+            "label": "Content-based",
+            "lambda": null,
+            "precision@10": 0.02158968850698174,
+            "recall@10": 0.022152098487724856,
+            "f1@10": 0.018723202334353123,
+            "ndcg@10": 0.02659213915391031,
+            "intra_list_diversity": 0.2331764361271925,
+            "catalogue_coverage": 0.37158145065398335,
+            "long_tail_exposure": 0.4940923737916219,
+            "gini": 0.9109794615637106,
+            "avg_popularity": 44.64393125671321,
+            "group_exposure": {
+                "popular": 0.18109559613319012,
+                "medium": 0.324812030075188,
+                "long_tail": 0.4940923737916219
+            },
+            "rmse": 1.0138247390045338,
+            "mae": 0.8090541928070965
+        },
+        {
+            "key": "user_knn",
+            "label": "User-based KNN",
+            "lambda": null,
+            "precision@10": 0.23071965628356608,
+            "recall@10": 0.2482265592578198,
+            "f1@10": 0.19594229114836267,
+            "ndcg@10": 0.3202576901311112,
+            "intra_list_diversity": 0.7810191525552506,
+            "catalogue_coverage": 0.14149821640903687,
+            "long_tail_exposure": 0.0,
+            "gini": 0.9529290356858684,
+            "avg_popularity": 264.59366272824917,
+            "group_exposure": {
+                "popular": 0.9976369495166487,
+                "medium": 0.002363050483351235,
+                "long_tail": 0.0
+            },
+            "rmse": 0.959403699922955,
+            "mae": 0.7429391600575483
+        },
+        {
+            "key": "item_knn",
+            "label": "Item-based KNN",
+            "lambda": null,
+            "precision@10": 0.14081632653061227,
+            "recall@10": 0.1373988760903385,
+            "f1@10": 0.11723268811296751,
+            "ndcg@10": 0.18548831135051858,
+            "intra_list_diversity": 0.7808944287796922,
+            "catalogue_coverage": 0.30202140309155767,
+            "long_tail_exposure": 0.22706766917293233,
+            "gini": 0.9373634527971022,
+            "avg_popularity": 162.31203007518798,
+            "group_exposure": {
+                "popular": 0.7204081632653061,
+                "medium": 0.052524167561761544,
+                "long_tail": 0.22706766917293233
+            },
+            "rmse": 0.9240700009319859,
+            "mae": 0.7223571430516599
+        },
+        {
+            "key": "hybrid",
+            "label": "Hybrid",
+            "lambda": 0.0,
+            "precision@10": 0.08689581095596134,
+            "recall@10": 0.09278895722810311,
+            "f1@10": 0.0766857412476325,
+            "ndcg@10": 0.12496683746282834,
+            "intra_list_diversity": 0.43446824335514156,
+            "catalogue_coverage": 0.1450653983353151,
+            "long_tail_exposure": 0.6986036519871106,
+            "gini": 0.974801365567818,
+            "avg_popularity": 75.43716433941998,
+            "group_exposure": {
+                "popular": 0.295703544575725,
+                "medium": 0.005692803437164339,
+                "long_tail": 0.6986036519871106
+            },
+            "rmse": 0.9185277201845612,
+            "mae": 0.7203901131661689
+        }
+    ]
+}

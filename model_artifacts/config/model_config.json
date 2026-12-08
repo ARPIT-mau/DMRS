@@ -1,0 +1,14 @@
+{
+    "artifact_version": 1,
+    "dataset": "MovieLens 100K",
+    "n_users": 943,
+    "n_items": 1682,
+    "n_train_ratings": 80000,
+    "hybrid_weights": {
+        "content": 0.2,
+        "user": 0.3,
+        "item": 0.5
+    },
+    "rerank_pool": 100,
+    "evaluation_k": 10
+}

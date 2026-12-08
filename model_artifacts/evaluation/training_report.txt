@@ -1,0 +1,18 @@
+FairFlix - Training and Evaluation Report
+================================================
+Dataset: MovieLens 100K
+Users: 943
+Movies: 1682
+Training ratings: 80000
+Testing ratings: 20000
+
+Model Results:
+Popularity baseline: NDCG=0.17660612452100802, Long-tail exposure=0.0
+Content-based: NDCG=0.02659213915391031, Long-tail exposure=0.4940923737916219
+User-based KNN: NDCG=0.3202576901311112, Long-tail exposure=0.0
+Item-based KNN: NDCG=0.18548831135051858, Long-tail exposure=0.22706766917293233
+Hybrid: NDCG=0.12496683746282834, Long-tail exposure=0.6986036519871106
+Fairness-aware hybrid: NDCG=0.07907940646589912, Long-tail exposure=0.8079484425349087
+Fairness-aware hybrid: NDCG=0.04694326724941458, Long-tail exposure=0.8828141783029001
+Fairness-aware hybrid: NDCG=0.027041648283188845, Long-tail exposure=0.9334049409237379
+Fairness-aware hybrid: NDCG=0.007474109994536563, Long-tail exposure=0.9810955961331901

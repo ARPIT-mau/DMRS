@@ -113,3 +113,46 @@ ARPIT-mau
 ## License
 
 For educational and academic purposes.
+
+
+
+
+## Model Artifacts
+
+FairFlix stores its trained recommendation components and
+evaluation outputs in the `model_artifacts/` directory.
+
+### Structure
+
+- `trained_models/` - Exported KNN, content-based and hybrid models.
+- `data/` - User-item matrix, ID mappings and movie metadata.
+- `evaluation/` - Evaluation metrics, fairness metrics and reports.
+- `config/` - Model configuration.
+- `load_models.py` - Loads the trained pipeline and exported artifacts.
+- `recommend.py` - Standalone recommendation interface.
+- `predict.py` - Movie rating prediction interface.
+
+### Generate Artifacts
+
+First train the recommendation pipeline:
+
+```bash
+python -m ml_engine.train
+```
+
+Then export the model artifacts:
+
+```bash
+python -m ml_engine.export_artifacts
+```
+
+### Test Artifact Modules
+
+```bash
+python -m model_artifacts.load_models
+python -m model_artifacts.recommend
+python -m model_artifacts.predict
+```
+
+The original Flask application continues to use the
+existing `models/pipeline.joblib` pipeline.
